@@ -542,6 +542,7 @@
   "http://localhost:8005",
   "http://127.0.0.1:8080",
   "http://localhost:8080",
+  "https://central-hub-0jsk.onrender.com",
   "https://iris-fastapi-5myq.onrender.com",
   "https://breast-cancer-svm-api-f3vr.onrender.com",
   "https://air-quality-forecast-platform-818y.onrender.com",
@@ -876,14 +877,14 @@
 
     <script>
       (function () {
-        const HUB_URL = "http://127.0.0.1:8080";
-        const SSO_URL = "http://127.0.0.1:8010";
-        const ITEMS = [
-          { id: "da1", code: "DA1", label: "Phân loại hoa Iris (SVM)", url: "http://127.0.0.1:8000", color: "#0ea5e9" },
-          { id: "da2", code: "DA2", label: "Chẩn đoán ung thư vú (SVM)", url: "http://127.0.0.1:8002", color: "#ec4899" },
-          { id: "da3", code: "DA3", label: "Dự báo chất lượng không khí realtime", url: "http://127.0.0.1:8003", color: "#10b981" },
-          { id: "da4", code: "DA4", label: "MovieMatch – gợi ý phim", url: "http://127.0.0.1:8005", color: "#f59e0b" }
-        ];
+      const HUB_URL = "https://central-hub-0jsk.onrender.com";
+      const SSO_URL = "https://central-sso.onrender.com";
+      const ITEMS = [
+        { id: "da1", code: "DA1", label: "Phân loại hoa Iris (SVM)", url: "https://iris-fastapi-5myq.onrender.com" },
+        { id: "da2", code: "DA2", label: "Chẩn đoán ung thư vú (SVM)", url: "https://breast-cancer-svm-api-f3vr.onrender.com" },
+        { id: "da3", code: "DA3", label: "Dự báo chất lượng không khí realtime", url: "https://air-quality-forecast-platform-818y.onrender.com" },
+        { id: "da4", code: "DA4", label: "MovieMatch – gợi ý phim", url: "https://moviematch-kxlm.onrender.com" }
+      ];
 
         const root = document.getElementById("tt-hub-dock");
         const currentId = root.dataset.currentDa || "";
