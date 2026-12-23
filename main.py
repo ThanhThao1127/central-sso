@@ -36,6 +36,7 @@ ALLOWED_REDIRECT_ORIGINS = {
     "http://localhost:8005",
     "http://127.0.0.1:8080",
     "http://localhost:8080",
+    "https://central-hub-0jsk.onrender.com",
     "https://iris-fastapi-5myq.onrender.com",
     "https://breast-cancer-svm-api-f3vr.onrender.com",
     "https://air-quality-forecast-platform-818y.onrender.com",
@@ -143,9 +144,11 @@ def decode_token(token: str) -> dict:
 def _is_allowed_redirect(redirect_uri: Optional[str]) -> Optional[str]:
     if not redirect_uri:
         return None
-    parsed = urlparse(redirect_uri)
+    parsed = urlparse(redirect_uri.strip())
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return None
     origin = f"{parsed.scheme}://{parsed.netloc}"
-    return redirect_uri if origin in ALLOWED_REDIRECT_ORIGINS else None
+    return redirect_uri.strip() if origin in ALLOWED_REDIRECT_ORIGINS else None
 
 
 # --- ROUTES ---
